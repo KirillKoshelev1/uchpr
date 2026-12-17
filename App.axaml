@@ -6,5 +6,6 @@
 
     <Application.Styles>
         <FluentTheme />
+        <StyleInclude Source="avares://uchpr/Styles/Styles1.axaml"/>
     </Application.Styles>
 </Application>

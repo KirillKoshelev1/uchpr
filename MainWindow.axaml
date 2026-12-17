@@ -1,9 +1,48 @@
-<Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="uchpr.MainWindow"
-        Title="uchpr">
-    Welcome to Avalonia!
+
+<Window xmlns="https://github.com/avaloniaui" 
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+        x:Class="uchpr.MainWindow" 
+        Title="Параметры компьютера" 
+        Width="750" 
+        Height="600" 
+        MinWidth="650" 
+        MinHeight="550"
+        WindowStartupLocation="CenterScreen" 
+        CanResize="True">
+
+    <Grid RowDefinitions="Auto,*" Margin="30">
+
+        <!-- Заголовок программы -->
+        <TextBlock Grid.Row="0" Text="Анализ параметров компьютера" Classes="main-title" HorizontalAlignment="Center" Margin="0,10,0,35"/>
+
+        <StackPanel Grid.Row="1" Spacing="22">
+
+            <TextBlock Text="Исходные данные компьютера" Classes="section-title"/>
+
+            <!-- Модель компьютера -->
+            <Grid ColumnDefinitions="230,*">
+                <TextBlock Grid.Column="0" Text="Модель компьютера:" Classes="field-label"/>
+                <TextBox Grid.Column="1" x:Name="ModelInput" Classes="input"/>
+            </Grid>
+
+            <!-- Частота процессора -->
+            <Grid ColumnDefinitions="230,*">
+                <TextBlock Grid.Column="0" Text="Частота процессора (ГГц):" Classes="field-label"/>
+                <TextBox Grid.Column="1" x:Name="FrequencyInput" Classes="input"/>
+            </Grid>
+
+            <!-- Количество ядер -->
+            <Grid ColumnDefinitions="230,*">
+                <TextBlock Grid.Column="0" Text="Количество ядер:" Classes="field-label"/>
+                <TextBox Grid.Column="1" x:Name="CoresInput" Classes="input"/>
+            </Grid>
+
+            <!-- Объём оперативной памяти -->
+            <Grid ColumnDefinitions="230,*">
+                <TextBlock Grid.Column="0" Text="Объём ОЗУ (ГБ):" Classes="field-label"/>
+                <TextBox Grid.Column="1" x:Name="RamInput" Classes="input"/>
+            </Grid>
+
+        </StackPanel>
+    </Grid>
 </Window>
