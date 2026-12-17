@@ -46,8 +46,12 @@
 
             <TextBlock Text="Выбор операции" Classes="section-title"/>
 
-            <!-- Первая операция -->
+            
+            <!-- Выбор операции -->
             <RadioButton x:Name="IndexRadio" Classes="operation" Content="Рассчитать индекс производительности" GroupName="Operation" IsChecked="True"/>
+            <RadioButton x:Name="OfficeRadio" Classes="operation" Content="Проверить соответствие офисным задачам" GroupName="Operation"/>
+            <RadioButton x:Name="WorkRadio" Classes="operation" Content="Проверить соответствие учебным и рабочим задачам" GroupName="Operation"/>
+
 
             <!-- Учёт количества ядер -->
             <CheckBox x:Name="MultiCoreCheckBox" Classes="option" Content="Учитывать многоядерность в индексе"/>
