@@ -1,4 +1,4 @@
-<Styles xmlns="https://github.com/avaloniaui"
+<Styles xmlns="https://github.com/avaloniaui" 
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!-- Главный заголовок -->
@@ -22,14 +22,40 @@
         <Setter Property="VerticalAlignment" Value="Center"/>
     </Style>
 
-    <!-- Поля ввода -->
+    <!-- Фон внутренней рамки обычного поля -->
+     <Style Selector="TextBox.input /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="#FFFFFF"/>
+    </Style>
+
+    <!-- Фон при наведении -->
+    <Style Selector="TextBox.input:pointerover /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="#FFFFFF"/>
+    </Style>
+
+    <!-- Фон при фокусе -->
+    <Style Selector="TextBox.input:focus /template/ Border#PART_BorderElement">
+        <Setter Property="Background" Value="#FFFFFF"/>
+        <Setter Property="BorderBrush" Value="#2563EB"/>
+    </Style>
+
     <Style Selector="TextBox.input">
-        <Setter Property="MinHeight" Value="40"/>
-        <Setter Property="FontSize" Value="15"/>
-        <Setter Property="Padding" Value="10"/>
-        <Setter Property="CornerRadius" Value="7"/>
-        <Setter Property="BorderBrush" Value="#CBD5E1"/>
-        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="black"/>
+    </Style>
+
+    <!-- Переключатель операции -->
+    <Style Selector="RadioButton.operation">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="#334155"/>
+        <Setter Property="Margin" Value="0,5"/>
+        
+    </Style>
+
+    <!-- Флажок многоядерности -->
+    <Style Selector="CheckBox.option">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="#334155"/>
+        <Setter Property="Margin" Value="0,5"/>
+        
     </Style>
 
     <!-- Основная кнопка -->
@@ -43,5 +69,21 @@
         <Setter Property="CornerRadius" Value="7"/>
     </Style>
 
-</Styles>
+    <!-- Область результата -->
+    <Style Selector="Border.result">
+        <Setter Property="Background" Value="#F1F5F9"/>
+        <Setter Property="BorderBrush" Value="#CBD5E1"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="15"/>
+        <Setter Property="MinHeight" Value="90"/>
+    </Style>
 
+    <!-- Текст результата -->
+    <Style Selector="TextBlock.result-text">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="#1E293B"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+</Styles>
