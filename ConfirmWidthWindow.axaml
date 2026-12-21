@@ -1,0 +1,34 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="uchpr.ConfirmWidthWindow"
+        Title="Подтверждение"
+        Width="350"
+        Height="130"
+        WindowStartupLocation="CenterOwner"
+        CanResize="False">
+
+    <StackPanel Margin="20" Spacing="18">
+        <TextBlock x:Name="MessageText"
+                   Text="Изменить ширину окна?"
+                   FontSize="15"
+                   TextWrapping="Wrap"
+                   HorizontalAlignment="Center"
+                   Classes="confrim" />
+
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="15">
+            <Button Content="OK"
+                    Width="80"
+                    Classes="primary"
+                    Click="OkButton_Click"/>
+
+            <Button Content="Cancel"
+                    Width="90"
+                    Background="red"
+                    Classes="primary"
+                    Click="CancelButton_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
+

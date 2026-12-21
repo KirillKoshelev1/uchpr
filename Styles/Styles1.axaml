@@ -1,6 +1,7 @@
 <Styles xmlns="https://github.com/avaloniaui" 
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+    
     <!-- Главный заголовок -->
     <Style Selector="TextBlock.main-title">
         <Setter Property="FontSize" Value="25"/>
@@ -15,6 +16,7 @@
         <Setter Property="Foreground" Value="#334155"/>
     </Style>
 
+    
     <!-- Подписи исходных данных -->
     <Style Selector="TextBlock.field-label">
         <Setter Property="FontSize" Value="15"/>
@@ -42,13 +44,6 @@
         <Setter Property="Foreground" Value="black"/>
     </Style>
 
-    <!-- Переключатель операции -->
-    <Style Selector="RadioButton.operation">
-        <Setter Property="FontSize" Value="14"/>
-        <Setter Property="Foreground" Value="#334155"/>
-        <Setter Property="Margin" Value="0,5"/>
-        
-    </Style>
 
     <!-- Флажок многоядерности -->
     <Style Selector="CheckBox.option">
@@ -85,5 +80,28 @@
         <Setter Property="Foreground" Value="#1E293B"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
     </Style>
+    
+    <Style Selector="TextBlock">
+        <Setter Property="Foreground" Value="#1E293B"/>
+    </Style>
 
+    <Style Selector="Button">
+        <Setter Property="Foreground" Value="#1E293B"/>
+    </Style>
+
+    <Style Selector="TextBox">
+        <Setter Property="Foreground" Value="#1E293B"/>
+    </Style>
+
+
+    <Style Selector="CheckBox">
+        <Setter Property="Foreground" Value="#1E293B"/>
+    </Style>
+
+    <Style Selector="TabItem">
+        <Setter Property="Foreground" Value="#1E293B"/>
+    </Style>
+    <Style Selector="TextBlock.confrim">
+        <Setter Property="Foreground" Value="white"/>
+    </Style>
 </Styles>
