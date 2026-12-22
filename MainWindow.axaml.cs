@@ -1,10 +1,10 @@
-
 using System;
 using System.ComponentModel;
 using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 
 namespace uchpr;
 
@@ -32,10 +32,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
     private string _officeResult = "Введите данные компьютера для проверки.";
     private string _workResult = "Введите данные компьютера для проверки.";
 
-    
-    private int _lastMainTabIndex = 0;
     private bool _isOpeningSettings = false;
-
 
     public string IndexModel
     {
@@ -190,7 +187,9 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         InitializeComponent();
         DataContext = this;
 
-        MainTabs.SelectionChanged += MainTabs_SelectionChanged;
+        IndexOperationPanel.IsVisible = true;
+        OfficeOperationPanel.IsVisible = false;
+        WorkOperationPanel.IsVisible = false;
     }
 
     private bool SetProperty<T>(
@@ -376,81 +375,54 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             : value.Trim();
     }
 
-    // ПЕРЕХОДЫ МЕЖДУ ОПЕРАЦИЯМИ
-    private void GoToIndex_Click(
-        object? sender,
-        RoutedEventArgs e)
+    private string _currentBackgroundColor = "#A0D6B4";
+
+    private void ShowIndexOperation_Click(object? sender, RoutedEventArgs e)
     {
-        MainTabs.SelectedIndex = 1;
-        OperationsTabs.SelectedIndex = 0;
+        IndexOperationPanel.IsVisible = true;
+        OfficeOperationPanel.IsVisible = false;
+        WorkOperationPanel.IsVisible = false;
     }
 
-    private void GoToOffice_Click(
-        object? sender,
-        RoutedEventArgs e)
+    private void ShowOfficeOperation_Click(object? sender, RoutedEventArgs e)
     {
-        MainTabs.SelectedIndex = 1;
-        OperationsTabs.SelectedIndex = 1;
+        IndexOperationPanel.IsVisible = false;
+        OfficeOperationPanel.IsVisible = true;
+        WorkOperationPanel.IsVisible = false;
     }
 
-    private void GoToWork_Click(
-        object? sender,
-        RoutedEventArgs e)
+    private void ShowWorkOperation_Click(object? sender, RoutedEventArgs e)
     {
-        MainTabs.SelectedIndex = 1;
-        OperationsTabs.SelectedIndex = 2;
+        IndexOperationPanel.IsVisible = false;
+        OfficeOperationPanel.IsVisible = false;
+        WorkOperationPanel.IsVisible = true;
     }
 
-
-   
-    // ОТКРЫТИЕ ОКНА НАСТРОЕК
-    private async void MainTabs_SelectionChanged(
-        object? sender,
-        SelectionChangedEventArgs e)
+    private async void SettingsMenu_Click(object? sender, RoutedEventArgs e)
     {
-        if (!ReferenceEquals(e.Source, MainTabs))
-            return;
-
-        if (MainTabs == null || SettingsTab == null)
-            return;
-
         if (_isOpeningSettings)
             return;
 
-        if (MainTabs.SelectedItem == SettingsTab)
+        _isOpeningSettings = true;
+
+        try
         {
-            _isOpeningSettings = true;
+            var settings = new SettingsWindow((int)Width, _currentBackgroundColor);
+            int selectedWidth = await settings.ShowDialog<int>(this);
 
-            MainTabs.SelectedIndex = _lastMainTabIndex;
+            if (selectedWidth <= 0)
+                return;
 
-            try
-            {
-                var settings = new SettingsWindow((int)Width);
+            Width = selectedWidth;
+            _currentBackgroundColor = settings.SelectedColor;
 
-                int selectedWidth =
-                    await settings.ShowDialog<int>(this);
-
-                if (selectedWidth <= 0 ||
-                    selectedWidth == (int)Width)
-                    return;
-
-                var confirm =
-                    new ConfirmWidthWindow(selectedWidth);
-
-                bool result =
-                    await confirm.ShowDialog<bool>(this);
-
-                if (result)
-                    Width = selectedWidth;
-            }
-            finally
-            {
-                _isOpeningSettings = false;
-            }
-
-            return;
+            var selectedBrush = Brush.Parse(_currentBackgroundColor);
+            Background = selectedBrush;
+            MainRootGrid.Background = selectedBrush;
         }
-
-        _lastMainTabIndex = MainTabs.SelectedIndex;
+        finally
+        {
+            _isOpeningSettings = false;
+        }
     }
 }

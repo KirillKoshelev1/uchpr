@@ -1,4 +1,3 @@
-
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="using:uchpr"
@@ -10,176 +9,102 @@
         CanResize="True"
         Background="#A0D6B4">
 
-    <Grid Margin="30" Background="#A0D6B4">
-        <TabControl x:Name="MainTabs">
+    <Grid x:Name="MainRootGrid" Background="#A0D6B4" RowDefinitions="Auto,*">
+        <Menu Grid.Row="0" Background="Transparent" HorizontalAlignment="Left">
+            <MenuItem Header="Расчёт">
+                <MenuItem Header="Расчёт индекса производительности"
+                          Click="ShowIndexOperation_Click"/>
+                <MenuItem Header="Проверка офисных задач"
+                          Click="ShowOfficeOperation_Click"/>
+                <MenuItem Header="Проверка учебных и рабочих задач"
+                          Click="ShowWorkOperation_Click"/>
+            </MenuItem>
+            <MenuItem Header="Настройки" Click="SettingsMenu_Click"/>
+        </Menu>
 
-            <!-- ГЛАВНАЯ СТРАНИЦА -->
-            <TabItem Header="Переход к программе">
-                <Grid RowDefinitions="Auto,*">
-                    <TextBlock Grid.Row="0" Text="Анализ параметров компьютера" Classes="main-title" HorizontalAlignment="Center" Margin="10"/>
-
-                    <ScrollViewer Grid.Row="1">
-                        <StackPanel Spacing="18" Margin="20">
-                            <TextBlock Text="Стартовая страница программы" Classes="section-title"/>
-                            <TextBlock Text="Выберите одну из доступных операций." FontSize="14"/>
-
-                            <Button Content="Рассчитать индекс производительности" Classes="primary" Click="GoToIndex_Click" HorizontalAlignment="Left"/>
-                            <Button Content="Проверить офисные задачи" Classes="primary" Click="GoToOffice_Click" HorizontalAlignment="Left"/>
-                            <Button Content="Проверить учебные и рабочие задачи" Classes="primary" Click="GoToWork_Click" HorizontalAlignment="Left"/>
-                        </StackPanel>
-                    </ScrollViewer>
-                </Grid>
-            </TabItem>
-
-            <!-- ОПЕРАЦИИ -->
-            <TabItem Header="Операции">
-                <TabControl x:Name="OperationsTabs" Margin="15">
-
-                    <!-- ИНДЕКС ПРОИЗВОДИТЕЛЬНОСТИ -->
-                    <TabItem Header="Индекс производительности">
-                        <ScrollViewer>
-                            <StackPanel Spacing="15" Margin="15">
-                                <TextBlock Text="Расчёт индекса производительности" Classes="main-title" HorizontalAlignment="Center"/>
-
-                                <TextBlock Text="Исходные данные компьютера" Classes="section-title" Margin="0,20,0,5"/>
-
-                                <Grid ColumnDefinitions="230,*">
-                                    <TextBlock Grid.Column="0" Text="Модель компьютера:" Classes="field-label"/>
-                                    <TextBox Grid.Column="1" x:Name="IndexModelInput" Classes="input" Text="{Binding IndexModel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                </Grid>
-
-                                <Grid ColumnDefinitions="230,*">
-                                    <TextBlock Grid.Column="0" Text="Частота процессора (ГГц):" Classes="field-label"/>
-                                    <TextBox Grid.Column="1" x:Name="IndexFrequencyInput" Classes="input" Text="{Binding IndexFrequency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                </Grid>
-
-                                <Grid ColumnDefinitions="230,*">
-                                    <TextBlock Grid.Column="0" Text="Количество ядер:" Classes="field-label"/>
-                                    <TextBox Grid.Column="1" x:Name="IndexCoresInput" Classes="input" Text="{Binding IndexCores, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                </Grid>
-
-                                <Grid ColumnDefinitions="230,*">
-                                    <TextBlock Grid.Column="0" Text="Объём ОЗУ (ГБ):" Classes="field-label"/>
-                                    <TextBox Grid.Column="1" x:Name="IndexRamInput" Classes="input" Text="{Binding IndexRam, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                </Grid>
-
-                                <CheckBox x:Name="MultiCoreCheckBox"
-                                          Classes="option"
-                                          Content="Учитывать многоядерность в индексе"
-                                          IsChecked="{Binding IncludeMultiCore, Mode=TwoWay}"/>
-
-                                <TextBlock Text="Результат расчёта" Classes="section-title"/>
-
-                                <Border Classes="result">
-                                    <TextBlock x:Name="IndexResultText"
-                                               Classes="result-text"
-                                               Text="{Binding IndexResult}"
-                                               TextWrapping="Wrap"/>
-                                </Border>
-                            </StackPanel>
-                        </ScrollViewer>
-                    </TabItem>
-
-                    <!-- ОФИСНЫЕ ЗАДАЧИ -->
-                    <TabItem Header="Офисные задачи">
-                        <ScrollViewer>
-                            <StackPanel Spacing="15" Margin="15">
-                                <TextBlock Text="Проверка компьютера для офисных задач" Classes="main-title" HorizontalAlignment="Center"/>
-
-                                <TextBlock Text="Исходные данные компьютера" Classes="section-title" Margin="0,20,0,5"/>
-
-                                <Grid ColumnDefinitions="230,*">
-                                    <TextBlock Grid.Column="0" Text="Модель компьютера:" Classes="field-label"/>
-                                    <TextBox Grid.Column="1" x:Name="OfficeModelInput" Classes="input" Text="{Binding OfficeModel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                </Grid>
-
-                                <Grid ColumnDefinitions="230,*">
-                                    <TextBlock Grid.Column="0" Text="Частота процессора (ГГц):" Classes="field-label"/>
-                                    <TextBox Grid.Column="1" x:Name="OfficeFrequencyInput" Classes="input" Text="{Binding OfficeFrequency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                </Grid>
-
-                                <Grid ColumnDefinitions="230,*">
-                                    <TextBlock Grid.Column="0" Text="Количество ядер:" Classes="field-label"/>
-                                    <TextBox Grid.Column="1" x:Name="OfficeCoresInput" Classes="input" Text="{Binding OfficeCores, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                </Grid>
-
-                                <Grid ColumnDefinitions="230,*">
-                                    <TextBlock Grid.Column="0" Text="Объём ОЗУ (ГБ):" Classes="field-label"/>
-                                    <TextBox Grid.Column="1" x:Name="OfficeRamInput" Classes="input" Text="{Binding OfficeRam, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                </Grid>
-
-                                <TextBlock Text="Результат проверки" Classes="section-title"/>
-
-                                <Border Classes="result">
-                                    <TextBlock x:Name="OfficeResultText"
-                                               Classes="result-text"
-                                               Text="{Binding OfficeResult}"
-                                               TextWrapping="Wrap"/>
-                                </Border>
-                            </StackPanel>
-                        </ScrollViewer>
-                    </TabItem>
-
-                    <!-- УЧЕБНЫЕ И РАБОЧИЕ ЗАДАЧИ -->
-                    <TabItem Header="Учебные и рабочие задачи">
-                        <ScrollViewer>
-                            <StackPanel Spacing="15" Margin="15">
-                                <TextBlock Text="Проверка компьютера для учебных и рабочих задач" Classes="main-title" HorizontalAlignment="Center"/>
-
-                                <TextBlock Text="Исходные данные компьютера" Classes="section-title" Margin="0,20,0,5"/>
-
-                                <Grid ColumnDefinitions="230,*">
-                                    <TextBlock Grid.Column="0" Text="Модель компьютера:" Classes="field-label"/>
-                                    <TextBox Grid.Column="1" x:Name="WorkModelInput" Classes="input" Text="{Binding WorkModel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                </Grid>
-
-                                <Grid ColumnDefinitions="230,*">
-                                    <TextBlock Grid.Column="0" Text="Частота процессора (ГГц):" Classes="field-label"/>
-                                    <TextBox Grid.Column="1" x:Name="WorkFrequencyInput" Classes="input" Text="{Binding WorkFrequency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                </Grid>
-
-                                <Grid ColumnDefinitions="230,*">
-                                    <TextBlock Grid.Column="0" Text="Количество ядер:" Classes="field-label"/>
-                                    <TextBox Grid.Column="1" x:Name="WorkCoresInput" Classes="input" Text="{Binding WorkCores, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                </Grid>
-
-                                <Grid ColumnDefinitions="230,*">
-                                    <TextBlock Grid.Column="0" Text="Объём ОЗУ (ГБ):" Classes="field-label"/>
-                                    <TextBox Grid.Column="1" x:Name="WorkRamInput" Classes="input" Text="{Binding WorkRam, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                </Grid>
-
-                                <TextBlock Text="Результат проверки" Classes="section-title"/>
-
-                                <Border Classes="result">
-                                    <TextBlock x:Name="WorkResultText"
-                                               Classes="result-text"
-                                               Text="{Binding WorkResult}"
-                                               TextWrapping="Wrap"/>
-                                </Border>
-                            </StackPanel>
-                        </ScrollViewer>
-                    </TabItem>
-
-                </TabControl>
-            </TabItem>
-
-            <!-- НАСТРОЙКИ -->
-            <TabItem x:Name="SettingsTab" Header="Настройки">
-                <Grid/>
-            </TabItem>
-
-            <!-- О ПРОГРАММЕ -->
-            <TabItem Header="О программе">
-                <StackPanel Margin="25" Spacing="18">
-                    <TextBlock Text="О программе" Classes="main-title" HorizontalAlignment="Center"/>
-                    <TextBlock Text="Анализ параметров компьютера" Classes="section-title" HorizontalAlignment="Center"/>
-                    <TextBlock Text="Приложение предназначено для анализа технических характеристик компьютера." TextWrapping="Wrap" FontSize="14"/>
-                    <TextBlock Text="Возможности программы:" FontWeight="SemiBold" FontSize="15"/>
-                    <TextBlock Text="• Расчёт индекса производительности&#10;• Проверка офисных задач&#10;• Проверка учебных и рабочих задач" TextWrapping="Wrap" FontSize="14"/>
-                    <TextBlock Text="Вариант 6;Версия 1.0" FontSize="14"/>
+        <Grid Grid.Row="1" Margin="30">
+            <ScrollViewer x:Name="IndexOperationPanel" IsVisible="True">
+                <StackPanel Spacing="15" Margin="0,5">
+                    <TextBlock Text="Расчёт индекса производительности" Classes="main-title" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Исходные данные компьютера" Classes="section-title" Margin="0,20,0,5"/>
+                    <Grid ColumnDefinitions="230,*">
+                        <TextBlock Grid.Column="0" Text="Модель компьютера:" Classes="field-label"/>
+                        <TextBox Grid.Column="1" Classes="input" Text="{Binding IndexModel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="230,*">
+                        <TextBlock Grid.Column="0" Text="Частота процессора (ГГц):" Classes="field-label"/>
+                        <TextBox Grid.Column="1" Classes="input" Text="{Binding IndexFrequency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="230,*">
+                        <TextBlock Grid.Column="0" Text="Количество ядер:" Classes="field-label"/>
+                        <TextBox Grid.Column="1" Classes="input" Text="{Binding IndexCores, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="230,*">
+                        <TextBlock Grid.Column="0" Text="Объём ОЗУ (ГБ):" Classes="field-label"/>
+                        <TextBox Grid.Column="1" Classes="input" Text="{Binding IndexRam, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                    <CheckBox Classes="option" Content="Учитывать многоядерность в индексе"
+                              IsChecked="{Binding IncludeMultiCore, Mode=TwoWay}"/>
+                    <TextBlock Text="Результат расчёта" Classes="section-title"/>
+                    <Border Classes="result">
+                        <TextBlock Classes="result-text" Text="{Binding IndexResult}" TextWrapping="Wrap"/>
+                    </Border>
                 </StackPanel>
-            </TabItem>
+            </ScrollViewer>
 
-        </TabControl>
+            <ScrollViewer x:Name="OfficeOperationPanel" IsVisible="False">
+                <StackPanel Spacing="15" Margin="0,5">
+                    <TextBlock Text="Проверка компьютера для офисных задач" Classes="main-title" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Исходные данные компьютера" Classes="section-title" Margin="0,20,0,5"/>
+                    <Grid ColumnDefinitions="230,*">
+                        <TextBlock Grid.Column="0" Text="Модель компьютера:" Classes="field-label"/>
+                        <TextBox Grid.Column="1" Classes="input" Text="{Binding OfficeModel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="230,*">
+                        <TextBlock Grid.Column="0" Text="Частота процессора (ГГц):" Classes="field-label"/>
+                        <TextBox Grid.Column="1" Classes="input" Text="{Binding OfficeFrequency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="230,*">
+                        <TextBlock Grid.Column="0" Text="Количество ядер:" Classes="field-label"/>
+                        <TextBox Grid.Column="1" Classes="input" Text="{Binding OfficeCores, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="230,*">
+                        <TextBlock Grid.Column="0" Text="Объём ОЗУ (ГБ):" Classes="field-label"/>
+                        <TextBox Grid.Column="1" Classes="input" Text="{Binding OfficeRam, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                    <TextBlock Text="Результат проверки" Classes="section-title"/>
+                    <Border Classes="result">
+                        <TextBlock Classes="result-text" Text="{Binding OfficeResult}" TextWrapping="Wrap"/>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <ScrollViewer x:Name="WorkOperationPanel" IsVisible="False">
+                <StackPanel Spacing="15" Margin="0,5">
+                    <TextBlock Text="Проверка компьютера для учебных и рабочих задач" Classes="main-title" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Исходные данные компьютера" Classes="section-title" Margin="0,20,0,5"/>
+                    <Grid ColumnDefinitions="230,*">
+                        <TextBlock Grid.Column="0" Text="Модель компьютера:" Classes="field-label"/>
+                        <TextBox Grid.Column="1" Classes="input" Text="{Binding WorkModel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="230,*">
+                        <TextBlock Grid.Column="0" Text="Частота процессора (ГГц):" Classes="field-label"/>
+                        <TextBox Grid.Column="1" Classes="input" Text="{Binding WorkFrequency, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="230,*">
+                        <TextBlock Grid.Column="0" Text="Количество ядер:" Classes="field-label"/>
+                        <TextBox Grid.Column="1" Classes="input" Text="{Binding WorkCores, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                    <Grid ColumnDefinitions="230,*">
+                        <TextBlock Grid.Column="0" Text="Объём ОЗУ (ГБ):" Classes="field-label"/>
+                        <TextBox Grid.Column="1" Classes="input" Text="{Binding WorkRam, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </Grid>
+                    <TextBlock Text="Результат проверки" Classes="section-title"/>
+                    <Border Classes="result">
+                        <TextBlock Classes="result-text" Text="{Binding WorkResult}" TextWrapping="Wrap"/>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
     </Grid>
 </Window>

@@ -25,9 +25,6 @@
     <Compile Update="HelpWindow.axaml.cs">
       <DependentUpon>HelpWindow.axaml</DependentUpon>
     </Compile>
-    <Compile Update="ConfirmWidthWindow.axaml.cs">
-      <DependentUpon>ConfirmWidthWindow.axaml</DependentUpon>
-    </Compile>
     <Compile Update="SettingsWindow.axaml.cs">
       <DependentUpon>SettingsWindow.axaml</DependentUpon>
     </Compile>
